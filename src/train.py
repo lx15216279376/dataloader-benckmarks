@@ -21,21 +21,24 @@ def setup(model_, loader_, rank: int = 0, run_id: str = "0"):
     )
 
     params = {
-        "profiling_epochs": st.profiling_enabled,
-        "profiling_steps": st.profiling_epochs_per_round,
-        "automatic_gpu_transfer": loader.automatic_gpu_transfer,
-        "cutoff": int(st.cutoff),
-        "distributed": distributed,
+        "profiling_epochs": st.profiling_enabled,    # 是否启用性能剖析
+        "profiling_steps": st.profiling_epochs_per_round,   # 剖析的epoch间隔
+        "automatic_gpu_transfer": loader.automatic_gpu_transfer,    # 是否自动转移数据到GPU
+        "cutoff": int(st.cutoff),    # 阈值设置
+        "distributed": distributed,  # 分布式标志
     }
 
     loader_kwargs = {
         "batch_size": int(st.batch_size),
         "num_workers": int(st.num_workers),
     }
+
+    # 5. 初始化指标记录器并启动后台收集器
     metric_logger = MetricLogger(run_id, rank)
     metric_logger.start_side_collectors()
 
     loaders = {}
+     # 训练集加载器 - 记录初始化时间
     metric_logger.log_time_loaders("train")
     loaders["train"] = loader.get_train_loader(**loader_kwargs)
     metric_logger.log_time_loaders("train")

@@ -51,7 +51,8 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    setup_s3cmd()
+    # aws相关配置，本地运行时可以忽略
+    # setup_s3cmd()
 
     gpu_mode = "multi-gpu" if args.multi_gpu else "single-gpu"
 

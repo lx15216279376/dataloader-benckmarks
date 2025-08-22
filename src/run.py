@@ -49,6 +49,7 @@ def main(rank, world_size, run_id, port):
     loader = LOADER_SWITCHER[st.dataset][st.library]
     model = MODEL_INDEX[st.dataset]
 
+    # 训练设置：初始化模型、数据加载器、训练参数和指标记录器
     model, loaders, params, metric_logger = train_setup(model, loader, rank, run_id)
 
     train_loader = loaders["train"]

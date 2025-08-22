@@ -27,7 +27,7 @@ RUN useradd -u $UID -ms /bin/bash $USER \
 RUN  echo "Yes" | dpkg-reconfigure wireshark-common 
 
 
-Run echo "a"
+RUN echo "a"
 
 COPY infrastructure/install.sh /tmp/install.sh
 RUN chmod +x /tmp/install.sh && /bin/bash /tmp/install.sh

@@ -14,7 +14,7 @@ print_time "prepare cifar" && ./experiments/prepare_cifar10.sh
 # print_time "prepare random" && ./experiments/prepare_random.sh
 # print_time "prepare coco" && ./experiments/prepare_coco.sh
 
-print_time "cifar10 def" && python experiments/run_benchmarks.py --dataset cifar10 --filename $NAME
+print_time "cifar10 def" && python ./experiments/run_benchmarks.py --dataset cifar10 --filename $NAME
 # print_time "random def" && python experiments/run_benchmarks.py --dataset random --filename $NAME
 # print_time "coco def" && python experiments/run_benchmarks.py --dataset coco --filename $NAME
 
